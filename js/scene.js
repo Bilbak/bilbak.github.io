@@ -140,7 +140,7 @@ export function createUniverse(canvas, { projects, reducedMotion, isMobile }) {
 
   /* ---------- Disposition le long du trajet ---------- */
   const GAP = isMobile ? 70 : 62;
-  const FIRST_Z = -95;
+  const FIRST_Z = -130;
   const layout = projects.map((p, i) => {
     const side = i % 2 === 0 ? 1 : -1;
     const z = FIRST_Z - i * GAP;
@@ -551,6 +551,7 @@ export function createUniverse(canvas, { projects, reducedMotion, isMobile }) {
     hero: { pos: v(0, 0, 30), look: v(isMobile ? 0 : 3, isMobile ? 2 : 0, 0) },
     about: { pos: v(isMobile ? 0 : -3, 1, -12), look: v(isMobile ? 0 : 6, 0, -70) },
     skills: { pos: v(isMobile ? 0 : 3, -1, -45), look: v(isMobile ? 0 : -6, 0, -110) },
+    journey: { pos: v(isMobile ? 0 : -2, 5, -78), look: v(isMobile ? 0 : 9, 13, -170) },
     contact: {
       pos: v(0, isMobile ? 16 : 13, GALAXY_Z + (isMobile ? 85 : 66)),
       look: galaxy.position.clone().add(v(0, isMobile ? 14 : 11, 0)),
@@ -644,6 +645,10 @@ export function createUniverse(canvas, { projects, reducedMotion, isMobile }) {
     sun.rotation.y += rot * 0.05;
     orbit.rotation.y += rot * 0.12;
     galaxy.rotation.y += rot * 0.03;
+    // La galaxie n'apparaît qu'en approche (sinon elle passe derrière le texte de l'accueil)
+    const nearGalaxy = camera.position.distanceTo(galaxy.position) < 380;
+    galaxy.visible = nearGalaxy;
+    core.visible = nearGalaxy;
 
     planets.forEach((p) => {
       p.group.visible = p.group.position.distanceTo(camera.position) < 185;

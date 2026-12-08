@@ -8,49 +8,170 @@
 export const CONFIG = {
   githubUser: 'Bilbak',
   name: 'Bilal Bakrim',
-  title: 'DevSecOps',
+  title: 'DevSecOps Engineer',
 
   // Phrases qui défilent sous le titre (effet machine à écrire)
-  roles: ['DevSecOps', 'Développeur full-stack', 'Sécurité applicative'],
+  roles: ['DevSecOps Engineer', 'Infrastructure IT', 'Cybersécurité', 'Data & IA'],
 
   tagline:
-    "Je conçois, je déploie et je sécurise des applications web, du premier commit jusqu'à la production.",
+    "Élève ingénieur à l'ISEP en alternance chez STUDIO TF1 : je conçois, déploie et fais tourner des plateformes internes de production (data, cybersécurité, DCIM/IPAM).",
 
   about: [
-    "Formé en BUT Informatique à l'IUT Paris Rives de Seine, je construis des applications complètes : front-end, back-end, base de données et paiement.",
-    "J'aborde chaque projet avec un réflexe sécurité : secrets hors du code, contrôle d'accès au niveau de la base, signatures vérifiées et dépôts audités avant publication.",
+    "Élève ingénieur à l'ISEP (diplôme en septembre 2027), en alternance chez STUDIO TF1 depuis octobre 2024. J'y conçois, déploie et exploite des plateformes internes de production (data, cybersécurité, DCIM/IPAM) avec Python, SQL, Docker et AWS.",
+    "Rigoureux et attaché à la confidentialité, j'aborde chaque projet avec un réflexe sécurité : SSO et RBAC, protection CSRF, durcissement des serveurs, secrets hors du code.",
+    "Je recherche un poste d'ingénieur IT / DevSecOps à temps plein à Genève à partir de septembre 2027.",
   ],
 
-  education: 'BUT Informatique · IUT Paris Rives de Seine (Université Paris Cité)',
+  education: "Diplôme d'ingénieur · ISEP Paris (2024 – 2027)",
+
+  // Langues parlées
+  spokenLanguages: ['Français · natif', 'Arabe · bilingue', 'Espagnol · B2', 'Anglais · B2'],
 
   // Laisser vide ('') pour masquer un lien
   contacts: {
     github: 'https://github.com/Bilbak',
+    phone: '+33 7 66 46 56 97',
     linkedin: '',
     email: '',
-    cv: '',
+    cv: 'cv/CV_Bilal_Bakrim_EN.pdf',
   },
 
   skills: [
     {
-      group: 'Sécurité',
+      group: 'Sécurité & identité',
       icon: 'shield',
-      items: ['Gestion des secrets', 'Row Level Security', 'Signatures de webhooks', 'Audit de dépôts', 'CSP'],
+      items: ['Entra ID SSO (MSAL)', 'OAuth2 · OIDC · JWT', 'RBAC', 'CSRF', 'CrowdStrike (EDR)', 'Intune', 'Jamf', 'Microsoft Graph'],
     },
     {
-      group: 'Développement',
+      group: 'DevOps & cloud',
+      icon: 'cloud',
+      items: ['Docker · Compose', 'AWS (Lightsail, S3)', 'Nginx', "Let's Encrypt", 'Git (Azure DevOps, GitHub)', 'SFTP', 'API REST', 'DCIM/IPAM'],
+    },
+    {
+      group: 'Data & big data',
+      icon: 'chart',
+      items: ['Apache Spark', 'Parquet', 'Data lake', 'Elasticsearch', 'Kibana', 'DuckDB'],
+    },
+    {
+      group: 'IA',
+      icon: 'spark',
+      items: ['LLM (Claude, OpenAI, Ollama)', 'RAG', 'Text-to-SQL', 'ChromaDB'],
+    },
+    {
+      group: 'Langages',
       icon: 'code',
-      items: ['TypeScript', 'React · Next.js', 'PHP', 'Java', 'VB.NET', 'HTML · CSS'],
+      items: ['Python', 'SQL', 'JavaScript', 'TypeScript', 'Java', 'C', 'C++', 'PHP', 'HTML · CSS', 'VB'],
     },
     {
-      group: 'Données & services',
+      group: 'Frameworks',
+      icon: 'layers',
+      items: ['Flask', 'SQLAlchemy', 'React', 'Next.js', 'Three.js', 'Node.js · Fastify', 'Prisma', 'Symfony', 'JavaFX', 'Maven', 'Bootstrap'],
+    },
+    {
+      group: 'Bases de données',
       icon: 'database',
-      items: ['PostgreSQL', 'Supabase', 'API Stripe', 'API REST'],
+      items: ['MySQL', 'PostgreSQL', 'SQLite', 'DuckDB', 'Oracle SQL', 'ChromaDB', 'Supabase', 'Access'],
     },
     {
-      group: 'Outils & ops',
-      icon: 'terminal',
-      items: ['Git · GitHub', 'GitHub Pages', 'Linux · WSL', 'JUnit'],
+      group: 'Systèmes & réseaux',
+      icon: 'network',
+      items: ['Linux', 'Windows', 'Cisco (Packet Tracer)', 'VirtualBox'],
+    },
+  ],
+
+  // Parcours professionnel (du plus récent au plus ancien)
+  experience: [
+    {
+      period: 'Juin – juil. 2027',
+      role: 'Expérience internationale (à venir)',
+      org: 'iZen · Espagne',
+      upcoming: true,
+    },
+    {
+      period: 'Oct. 2024 – aujourd’hui',
+      role: 'Ingénieur DevSecOps & développeur full-stack (alternance)',
+      org: 'STUDIO TF1 · Paris',
+      current: true,
+      highlights: [
+        {
+          title: 'Cortex · plateforme data full-stack',
+          text: "Conception et développement d'une application web (Python/Flask, SQLAlchemy, MySQL, DuckDB) qui centralise le catalogue vidéo, les droits et les revenus multi-plateformes. Ingestion automatisée via API (YouTube, Meta, OAuth2) et SFTP, assistant IA text-to-SQL avec RAG (LLM, ChromaDB).",
+        },
+        {
+          title: 'Performance & sécurité',
+          text: 'Tableaux de bord passés de ~100 s à moins de 10 s (cache, agrégats pré-calculés). Application sécurisée (Entra ID SSO, RBAC, CSRF), déployée et durcie sur AWS Lightsail (Docker), instance protégée par CrowdStrike EDR.',
+        },
+        {
+          title: 'MECREF · tableau de bord IT & cybersécurité',
+          text: 'Collecte multi-sources via API REST (Entra ID, Intune, Jamf, CrowdStrike), tableaux de bord de conformité et RBAC.',
+        },
+        {
+          title: 'Atlas · module DCIM/IPAM',
+          text: "Modélisation hiérarchique de l'inventaire datacenter (sites, zones, baies) et mise en production de nouvelles fonctionnalités.",
+        },
+        {
+          title: 'Cyber Escape · serious game 3D',
+          text: 'Jeu web 3D de sensibilisation à la cybersécurité (React, Three.js, Node.js/Fastify, Prisma) avec Entra ID SSO (OAuth2/OIDC, JWT), déployé sur AWS (Docker, Nginx, HTTPS).',
+        },
+      ],
+      tags: ['Python', 'Flask', 'Docker', 'AWS', 'Entra ID', 'CrowdStrike', 'RAG'],
+    },
+    {
+      period: 'Avr. – août 2024',
+      role: 'Chef de projet IT (stage)',
+      org: 'G2DEVELOPPEMENT · Paris',
+      bullets: [
+        'Participation à la conception du projet SPIDDIE pour le ministère des Armées.',
+        'Automatisation de la dématérialisation des formulaires de processus QHSE (Python, SQL).',
+        "Participation à un projet de migration du système d'information.",
+      ],
+      tags: ['Python', 'SQL', 'Gestion de projet'],
+    },
+    {
+      period: 'Juil. – août 2023 et 2024',
+      role: 'Agent de service client (saisonnier)',
+      org: 'Aéroport Paris-Orly',
+      bullets: ['Assistance aux passagers, réservations, embarquement et débarquement.'],
+    },
+  ],
+
+  // Formation (du plus récent au plus ancien)
+  education_list: [
+    {
+      period: '2024 – 2027',
+      title: "Diplôme d'ingénieur (alternance)",
+      org: 'ISEP · Paris',
+      projects: [
+        {
+          title: 'ORBIS · pipeline big data',
+          text: 'Rentabilité de 51 routes aériennes long-courrier : collecte temps réel (API OpenSky, EIA), traitement Spark (Parquet, data lake raw / formatted / usage), scénario +20 % sur le kérosène, indexation Elasticsearch et KPI dans Kibana.',
+        },
+        {
+          title: "Gestion d'emplois du temps",
+          text: 'Application Java pour 3 rôles (admin, enseignant, étudiant) avec RBAC, architecture MVC en couches (JavaFX, services, DAO/SQLite), détection de conflits et export PDF.',
+        },
+      ],
+    },
+    {
+      period: 'Févr. – avr. 2027',
+      title: "Semestre d'échange",
+      org: 'Transport and Telecommunication Institute (TSI) · Riga, Lettonie',
+    },
+    {
+      period: '2022 – 2024',
+      title: "DUT Informatique, développement d'applications",
+      org: 'Université Paris Cité (IUT Paris Rives de Seine)',
+      projects: [
+        {
+          title: 'Systèmes, réseaux & développement',
+          text: "Administration Linux et Windows, service réseau Cisco (VirtualBox, Packet Tracer), applications en C, C++, Java et VB, optimisation d'un modèle de données (SQL, UML).",
+        },
+      ],
+    },
+    {
+      period: '2020 – 2022',
+      title: 'Baccalauréat scientifique, mention Très bien',
+      org: 'Lycée de la Plaine de Neauphle · Trappes',
     },
   ],
 

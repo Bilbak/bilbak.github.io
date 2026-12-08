@@ -6,10 +6,10 @@
   <!-- Politique de sécurité : aucun script inline, aucun domaine tiers pour le code -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Bilal Bakrim · DevSecOps</title>
-  <meta name="description" content="Portfolio de Bilal Bakrim, DevSecOps : projets, compétences et contact. Un voyage en 3D à travers mes projets GitHub.">
+  <title>Bilal Bakrim · DevSecOps Engineer</title>
+  <meta name="description" content="Portfolio de Bilal Bakrim, DevSecOps Engineer (infrastructure IT, cybersécurité, data) : parcours, compétences, projets et CV. Un voyage en 3D à travers mes projets.">
   <meta name="theme-color" content="#04050a">
-  <meta property="og:title" content="Bilal Bakrim · DevSecOps">
+  <meta property="og:title" content="Bilal Bakrim · DevSecOps Engineer">
   <meta property="og:description" content="Un voyage en 3D à travers mes projets GitHub.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -40,6 +40,7 @@
       <ul class="nav-links">
         <li><a href="#about">À propos</a></li>
         <li><a href="#skills">Compétences</a></li>
+        <li><a href="#journey">Parcours</a></li>
         <li><a href="#projects">Projets</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -55,7 +56,8 @@
       <p id="hero-tagline" class="hero-tagline"></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">Explorer mes projets</a>
-        <a class="btn" href="#contact">Me contacter</a>
+        <a class="btn" data-cv-link href="cv/CV_Bilal_Bakrim_EN.pdf" download>Télécharger mon CV</a>
+        <a class="btn btn-ghost" href="#contact">Me contacter</a>
       </div>
       <div id="hero-stats" class="hero-stats"></div>
       <a class="scroll-hint" href="#about" aria-label="Défiler vers la suite">
@@ -68,6 +70,7 @@
         <p class="section-label">01 · À propos</p>
         <h2>Construire vite, <span class="grad">livrer sûr.</span></h2>
         <div id="about-text" class="about-text"></div>
+        <ul id="about-languages" class="chips about-languages" aria-label="Langues parlées"></ul>
         <p class="about-education"><span class="prompt">&gt;</span> <span id="about-education"></span></p>
       </div>
     </section>
@@ -80,9 +83,26 @@
       <div id="skills-grid" class="skills-grid"></div>
     </section>
 
+    <section id="journey" class="section journey" data-stop="journey">
+      <div class="section-head reveal">
+        <p class="section-label">03 · Parcours</p>
+        <h2>Expérience &amp; formation</h2>
+      </div>
+      <div class="journey-grid">
+        <div>
+          <h3 class="journey-col-title">Expérience</h3>
+          <ol id="journey-experience" class="timeline"></ol>
+        </div>
+        <div>
+          <h3 class="journey-col-title">Formation</h3>
+          <ol id="journey-education" class="edu-list"></ol>
+        </div>
+      </div>
+    </section>
+
     <section id="projects" class="projects">
       <div class="section-head projects-head reveal">
-        <p class="section-label">03 · Projets</p>
+        <p class="section-label">04 · Projets</p>
         <h2>Chaque projet est une planète</h2>
         <p class="muted">Chargés en direct depuis GitHub. Survole une planète et clique pour ouvrir son code.</p>
       </div>
@@ -91,9 +111,9 @@
 
     <section id="contact" class="section contact" data-stop="contact">
       <div class="contact-card glass reveal">
-        <p class="section-label">04 · Contact</p>
+        <p class="section-label">05 · Contact</p>
         <h2>Fin du voyage.<br><span class="grad">On construit la suite ensemble ?</span></h2>
-        <p class="muted">Un projet, une alternance, une mission DevSecOps : écris-moi.</p>
+        <p class="muted">Je recherche un poste d'ingénieur IT / DevSecOps à Genève à partir de septembre 2027. Appelle-moi ou télécharge mon CV.</p>
         <div id="contact-links" class="contact-links"></div>
       </div>
     </section>

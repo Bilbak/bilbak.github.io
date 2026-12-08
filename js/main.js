@@ -42,11 +42,11 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
-/** N'autorise que les liens http(s) et mailto (pas de javascript:) */
+/** N'autorise que les liens http(s), mailto et tel (pas de javascript:) */
 function safeUrl(url) {
   try {
     const u = new URL(url, window.location.href);
-    return ['https:', 'http:', 'mailto:'].includes(u.protocol) ? u.href : null;
+    return ['https:', 'http:', 'mailto:', 'tel:'].includes(u.protocol) ? u.href : null;
   } catch {
     return null;
   }
@@ -66,6 +66,15 @@ const ICONS = {
   file: 'M6 2h8l6 6v14H6V2Zm7 1.5V9h5.5L13 3.5ZM8 13h8v2H8v-2Zm0 4h8v2H8v-2Z',
   arrow: 'M5 12h11.2l-4.6-4.6L13 6l7 7-7 7-1.4-1.4 4.6-4.6H5v-2Z',
   star: 'm12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z',
+  cloud: 'M6.5 19a4.5 4.5 0 0 1-.9-8.9A6 6 0 0 1 17.3 9 4 4 0 0 1 18 19H6.5Zm0-2H18a2 2 0 0 0 .2-4l-1.7-.2-.2-1.7a4 4 0 0 0-7.8-.7l-.4 1.3-1.4.2A2.5 2.5 0 0 0 6.5 17Z',
+  chart: 'M4 20V10h3v10H4Zm6.5 0V4h3v16h-3ZM17 20v-7h3v7h-3Z',
+  spark: 'M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Zm6.5 11 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z',
+  layers: 'm12 2 10 5.5-10 5.5L2 7.5 12 2Zm0 2.3L6.2 7.5 12 10.7l5.8-3.2L12 4.3ZM4.1 11l7.9 4.4 7.9-4.4 2.1 1.2L12 17.7 2 12.2 4.1 11Zm0 4.6 7.9 4.4 7.9-4.4 2.1 1.2-10 5.5-10-5.5 2.1-1.2Z',
+  network: 'M10 2h4v4h-1v3h6v4h1v4h-4v-4h1v-2h-4v2h1v4h-4v-4h1v-2H7v2h1v4H4v-4h1V9h6V6h-1V2Z',
+  phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z',
+  briefcase: 'M9 3h6a2 2 0 0 1 2 2v1h4v13H3V6h4V5a2 2 0 0 1 2-2Zm0 3h6V5H9v1ZM5 8v3h14V8H5Zm0 5v4h14v-4h-6v1h-2v-1H5Z',
+  school: 'M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3Z',
+  download: 'M11 3h2v9.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4 3.6 3.6V3ZM5 18h14v2H5v-2Z',
 };
 
 function icon(name, cls = 'icon') {
@@ -210,10 +219,11 @@ function renderStatic(projects, live) {
   const links = $('#contact-links');
   const c = CONFIG.contacts || {};
   const entries = [
+    ['phone', c.phone ? `tel:${c.phone.replace(/[^\d+]/g, '')}` : '', c.phone],
     ['github', c.github, 'GitHub'],
     ['linkedin', c.linkedin, 'LinkedIn'],
     ['mail', c.email ? `mailto:${c.email}` : '', 'Email'],
-    ['file', c.cv, 'CV'],
+    ['download', c.cv, 'CV (PDF)'],
   ];
   links.replaceChildren(
     ...entries
@@ -225,13 +235,25 @@ function renderStatic(projects, live) {
           {
             class: i === 0 ? 'btn btn-primary' : 'btn',
             href,
-            target: href.startsWith('mailto:') ? null : '_blank',
+            target: /^(mailto|tel):/.test(href) ? null : '_blank',
+            download: ic === 'download' ? '' : null,
             rel: 'noopener noreferrer',
           },
           [icon(ic), label]
         )
       )
   );
+  const cvUrl = c.cv ? safeUrl(c.cv) : null;
+  document.querySelectorAll('[data-cv-link]').forEach((a) => {
+    if (cvUrl) a.setAttribute('href', cvUrl);
+    else a.remove();
+  });
+
+  const langsBox = $('#about-languages');
+  if (langsBox) {
+    langsBox.replaceChildren(...(CONFIG.spokenLanguages || []).map((l) => el('li', { class: 'chip', text: l })));
+  }
+
   const gh = safeUrl(c.github || `https://github.com/${CONFIG.githubUser}`);
   document.querySelectorAll('[data-github-link]').forEach((a) => a.setAttribute('href', gh));
   $('#footer-text').textContent = `© ${new Date().getFullYear()} ${CONFIG.name} · Fait main avec Three.js`;
@@ -239,6 +261,54 @@ function renderStatic(projects, live) {
 
 function statItem(value, label) {
   return el('div', { class: 'stat' }, [el('strong', { text: String(value) }), el('span', { text: label })]);
+}
+
+function renderJourney() {
+  const exp = $('#journey-experience');
+  const edu = $('#journey-education');
+  if (!exp || !edu) return;
+
+  const highlightList = (items) =>
+    items && items.length
+      ? el(
+          'ul',
+          { class: 'tl-highlights' },
+          items.map((h) => el('li', {}, [el('strong', { text: h.title }), el('span', { text: h.text })]))
+        )
+      : null;
+  const bulletList = (items) =>
+    items && items.length ? el('ul', { class: 'tl-bullets' }, items.map((b) => el('li', { text: b }))) : null;
+  const tagList = (items) =>
+    items && items.length ? el('ul', { class: 'chips tl-tags' }, items.map((tg) => el('li', { class: 'chip', text: tg }))) : null;
+
+  exp.replaceChildren(
+    ...(CONFIG.experience || []).map((x) =>
+      el('li', { class: `tl-item reveal${x.current ? ' tl-current' : ''}${x.upcoming ? ' tl-upcoming' : ''}` }, [
+        el('span', { class: 'tl-dot', 'aria-hidden': 'true' }),
+        el('p', { class: 'tl-period' }, [
+          x.period,
+          x.current ? el('span', { class: 'tl-badge', text: 'en cours' }) : null,
+          x.upcoming ? el('span', { class: 'tl-badge tl-badge-soft', text: 'à venir' }) : null,
+        ]),
+        el('h3', { class: 'tl-role', text: x.role }),
+        el('p', { class: 'tl-org', text: x.org }),
+        highlightList(x.highlights),
+        bulletList(x.bullets),
+        tagList(x.tags),
+      ])
+    )
+  );
+
+  edu.replaceChildren(
+    ...(CONFIG.education_list || []).map((x) =>
+      el('li', { class: 'edu-item reveal' }, [
+        el('p', { class: 'tl-period', text: x.period }),
+        el('h3', { class: 'edu-title', text: x.title }),
+        el('p', { class: 'tl-org', text: x.org }),
+        highlightList(x.projects),
+      ])
+    )
+  );
 }
 
 function renderProjects(projects) {
@@ -358,6 +428,7 @@ async function init() {
 
   renderStatic(projects, live);
   renderProjects(projects);
+  renderJourney();
   typeRoles();
   setupReveal();
   const updateNav = setupNav();
