@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { t, tr, getLang, setLang, applyStatic } from './i18n.js';
 
 /* Couleurs officielles GitHub des langages (teinte de chaque planète) */
 const LANG_COLORS = {
@@ -139,8 +140,8 @@ function buildProjects(repos) {
         return {
           name: r.name,
           title: m.title || r.name.replace(/[-_]/g, ' '),
-          category: m.category || (r.language ? `Projet ${r.language}` : 'Projet'),
-          description: m.description || r.description || 'Projet disponible sur GitHub.',
+          category: m.category || null,
+          description: m.description || r.description || null,
           language: r.language || m.language || null,
           topics: (r.topics && r.topics.length ? r.topics : m.topics || []).slice(0, 5),
           url: r.html_url,
@@ -154,8 +155,8 @@ function buildProjects(repos) {
     list = Object.entries(meta).map(([name, m]) => ({
       name,
       title: m.title || name,
-      category: m.category || 'Projet',
-      description: m.description || '',
+      category: m.category || null,
+      description: m.description || null,
       language: m.language || null,
       topics: (m.topics || []).slice(0, 5),
       url: `https://github.com/${CONFIG.githubUser}/${name}`,
@@ -179,7 +180,7 @@ function buildProjects(repos) {
 function renderStatic(projects, live) {
   document.title = `${CONFIG.name} · ${CONFIG.title}`;
   $('#hero-name').textContent = CONFIG.name;
-  $('#hero-tagline').textContent = CONFIG.tagline;
+  $('#hero-tagline').textContent = tr(CONFIG.tagline);
   $('#brand-initials').textContent = CONFIG.name
     .split(/\s+/)
     .map((w) => w[0])
@@ -190,26 +191,26 @@ function renderStatic(projects, live) {
   const langs = new Set(projects.map((p) => p.language).filter(Boolean));
   const stats = $('#hero-stats');
   stats.replaceChildren(
-    statItem(projects.length, projects.length > 1 ? 'projets publics' : 'projet public'),
-    statItem(langs.size, langs.size > 1 ? 'langages' : 'langage'),
-    statItem(live ? 'LIVE' : 'API', live ? 'synchro GitHub' : 'mode hors-ligne')
+    statItem(projects.length, t(projects.length > 1 ? 'stats.projects.many' : 'stats.projects.one')),
+    statItem(langs.size, t(langs.size > 1 ? 'stats.langs.many' : 'stats.langs.one')),
+    statItem(live ? 'LIVE' : 'API', t(live ? 'stats.live' : 'stats.offline'))
   );
 
   // À propos
   const about = $('#about-text');
-  about.replaceChildren(...CONFIG.about.map((t) => el('p', { text: t })));
-  $('#about-education').textContent = CONFIG.education;
+  about.replaceChildren(...tr(CONFIG.about).map((txt) => el('p', { text: txt })));
+  $('#about-education').textContent = tr(CONFIG.education);
 
   // Compétences
   const grid = $('#skills-grid');
   grid.replaceChildren(
     ...CONFIG.skills.map((g, i) =>
       el('article', { class: 'skill-card reveal', 'data-delay': String(i) }, [
-        el('div', { class: 'skill-head' }, [icon(g.icon, 'icon skill-icon'), el('h3', { text: g.group })]),
+        el('div', { class: 'skill-head' }, [icon(g.icon, 'icon skill-icon'), el('h3', { text: tr(g.group) })]),
         el(
           'ul',
           { class: 'chips' },
-          g.items.map((s) => el('li', { class: 'chip', text: s }))
+          g.items.map((s) => el('li', { class: 'chip', text: tr(s) }))
         ),
       ])
     )
@@ -222,8 +223,8 @@ function renderStatic(projects, live) {
     ['phone', c.phone ? `tel:${c.phone.replace(/[^\d+]/g, '')}` : '', c.phone],
     ['github', c.github, 'GitHub'],
     ['linkedin', c.linkedin, 'LinkedIn'],
-    ['mail', c.email ? `mailto:${c.email}` : '', 'Email'],
-    ['download', c.cv, 'CV (PDF)'],
+    ['mail', c.email ? `mailto:${c.email}` : '', t('contact.email')],
+    ['download', c.cv, t('contact.cv')],
   ];
   links.replaceChildren(
     ...entries
@@ -251,12 +252,12 @@ function renderStatic(projects, live) {
 
   const langsBox = $('#about-languages');
   if (langsBox) {
-    langsBox.replaceChildren(...(CONFIG.spokenLanguages || []).map((l) => el('li', { class: 'chip', text: l })));
+    langsBox.replaceChildren(...(tr(CONFIG.spokenLanguages) || []).map((l) => el('li', { class: 'chip', text: l })));
   }
 
   const gh = safeUrl(c.github || `https://github.com/${CONFIG.githubUser}`);
   document.querySelectorAll('[data-github-link]').forEach((a) => a.setAttribute('href', gh));
-  $('#footer-text').textContent = `© ${new Date().getFullYear()} ${CONFIG.name} · Fait main avec Three.js`;
+  $('#footer-text').textContent = `© ${new Date().getFullYear()} ${CONFIG.name} · ${t('footer.made')}`;
 }
 
 function statItem(value, label) {
@@ -273,25 +274,25 @@ function renderJourney() {
       ? el(
           'ul',
           { class: 'tl-highlights' },
-          items.map((h) => el('li', {}, [el('strong', { text: h.title }), el('span', { text: h.text })]))
+          items.map((h) => el('li', {}, [el('strong', { text: tr(h.title) }), el('span', { text: tr(h.text) })]))
         )
       : null;
   const bulletList = (items) =>
-    items && items.length ? el('ul', { class: 'tl-bullets' }, items.map((b) => el('li', { text: b }))) : null;
+    items && items.length ? el('ul', { class: 'tl-bullets' }, items.map((b) => el('li', { text: tr(b) }))) : null;
   const tagList = (items) =>
-    items && items.length ? el('ul', { class: 'chips tl-tags' }, items.map((tg) => el('li', { class: 'chip', text: tg }))) : null;
+    items && items.length ? el('ul', { class: 'chips tl-tags' }, items.map((tg) => el('li', { class: 'chip', text: tr(tg) }))) : null;
 
   exp.replaceChildren(
     ...(CONFIG.experience || []).map((x) =>
       el('li', { class: `tl-item reveal${x.current ? ' tl-current' : ''}${x.upcoming ? ' tl-upcoming' : ''}` }, [
         el('span', { class: 'tl-dot', 'aria-hidden': 'true' }),
         el('p', { class: 'tl-period' }, [
-          x.period,
-          x.current ? el('span', { class: 'tl-badge', text: 'en cours' }) : null,
-          x.upcoming ? el('span', { class: 'tl-badge tl-badge-soft', text: 'à venir' }) : null,
+          tr(x.period),
+          x.current ? el('span', { class: 'tl-badge', text: t('journey.current') }) : null,
+          x.upcoming ? el('span', { class: 'tl-badge tl-badge-soft', text: t('journey.upcoming') }) : null,
         ]),
-        el('h3', { class: 'tl-role', text: x.role }),
-        el('p', { class: 'tl-org', text: x.org }),
+        el('h3', { class: 'tl-role', text: tr(x.role) }),
+        el('p', { class: 'tl-org', text: tr(x.org) }),
         highlightList(x.highlights),
         bulletList(x.bullets),
         tagList(x.tags),
@@ -302,13 +303,20 @@ function renderJourney() {
   edu.replaceChildren(
     ...(CONFIG.education_list || []).map((x) =>
       el('li', { class: 'edu-item reveal' }, [
-        el('p', { class: 'tl-period', text: x.period }),
-        el('h3', { class: 'edu-title', text: x.title }),
-        el('p', { class: 'tl-org', text: x.org }),
+        el('p', { class: 'tl-period', text: tr(x.period) }),
+        el('h3', { class: 'edu-title', text: tr(x.title) }),
+        el('p', { class: 'tl-org', text: tr(x.org) }),
         highlightList(x.projects),
       ])
     )
   );
+}
+
+function projectCategory(p) {
+  const cat = tr(p.category);
+  if (cat) return cat;
+  const base = t('projects.fallbackCategory');
+  return p.language ? `${base} ${p.language}` : base;
 }
 
 function renderProjects(projects) {
@@ -321,17 +329,17 @@ function renderProjects(projects) {
       const card = el('article', { class: 'project-card reveal' }, [
         el('div', { class: 'project-top' }, [
           el('span', { class: 'project-index', text: String(i + 1).padStart(2, '0') }),
-          el('span', { class: 'project-category', text: p.category }),
+          el('span', { class: 'project-category', text: projectCategory(p) }),
         ]),
-        el('h3', { class: 'project-title', text: p.title }),
-        el('p', { class: 'project-desc', text: p.description }),
+        el('h3', { class: 'project-title', text: tr(p.title) }),
+        el('p', { class: 'project-desc', text: tr(p.description) || t('projects.fallbackDescription') }),
         el('ul', { class: 'chips' }, [
           p.language ? el('li', { class: 'chip chip-lang', 'data-lang': p.language }, [el('span', { class: 'dot' }), p.language]) : null,
           ...p.topics.filter((t) => t.toLowerCase() !== String(p.language).toLowerCase()).map((t) => el('li', { class: 'chip', text: t })),
         ]),
         el('div', { class: 'project-actions' }, [
-          url ? el('a', { class: 'btn btn-primary', href: url, target: '_blank', rel: 'noopener noreferrer' }, [icon('github'), 'Voir le code']) : null,
-          home ? el('a', { class: 'btn', href: home, target: '_blank', rel: 'noopener noreferrer' }, [icon('arrow'), 'Démo']) : null,
+          url ? el('a', { class: 'btn btn-primary', href: url, target: '_blank', rel: 'noopener noreferrer' }, [icon('github'), t('projects.code')]) : null,
+          home ? el('a', { class: 'btn', href: home, target: '_blank', rel: 'noopener noreferrer' }, [icon('arrow'), t('projects.demo')]) : null,
           p.stars ? el('span', { class: 'project-stars' }, [icon('star'), String(p.stars)]) : null,
         ]),
       ]);
@@ -347,16 +355,22 @@ function renderProjects(projects) {
 /* ------------------------------------------------------------------ */
 function typeRoles() {
   const target = $('#hero-role');
-  const roles = CONFIG.roles && CONFIG.roles.length ? CONFIG.roles : [CONFIG.title];
+  const getRoles = () => {
+    const roles = tr(CONFIG.roles);
+    return roles && roles.length ? roles : [CONFIG.title];
+  };
   if (reducedMotion) {
-    target.textContent = roles[0];
+    target.textContent = getRoles()[0];
     return;
   }
   let r = 0;
   let i = 0;
   let deleting = false;
   const tick = () => {
+    const roles = getRoles();
+    r %= roles.length;
     const word = roles[r];
+    i = Math.min(i, word.length);
     i += deleting ? -1 : 1;
     target.textContent = word.slice(0, i);
     let delay = deleting ? 45 : 85;
@@ -416,8 +430,10 @@ function setupNav() {
 /* ------------------------------------------------------------------ */
 async function init() {
   const loaderText = $('#loader-text');
+  applyStatic();
+  setupLangToggle();
 
-  loaderText.textContent = 'Connexion à GitHub…';
+  loaderText.textContent = t('loader.github');
   let repos = null;
   try {
     repos = await fetchRepos();
@@ -433,7 +449,7 @@ async function init() {
   setupReveal();
   const updateNav = setupNav();
 
-  loaderText.textContent = 'Génération de l’univers…';
+  loaderText.textContent = t('loader.universe');
   let universe = null;
   try {
     const { createUniverse } = await import('./scene.js');
@@ -473,6 +489,18 @@ async function init() {
     if (target) target.scrollIntoView({ behavior: 'instant', block: 'center' });
   }
 
+  // Changement de langue : on réécrit les textes sans recharger ni perdre la position
+  onLangChange = () => {
+    applyStatic();
+    renderStatic(projects, live);
+    renderProjects(projects);
+    renderJourney();
+    if (reducedMotion) $('#hero-role').textContent = (tr(CONFIG.roles) || [CONFIG.title])[0];
+    document.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-visible'));
+    computeAnchors();
+    updateNav();
+  };
+
   computeAnchors();
   if (universe) universe.snap();
   updateNav();
@@ -490,7 +518,7 @@ async function init() {
       const p = projects[i];
       document.body.classList.toggle('planet-hover', i >= 0);
       if (p) {
-        tip.textContent = `${p.title} · ouvrir sur GitHub ↗`;
+        tip.textContent = `${tr(p.title)} · ${t('projects.tip')}`;
         tip.classList.add('visible');
       } else {
         tip.classList.remove('visible');
@@ -511,6 +539,20 @@ async function init() {
     });
   }
 
+}
+
+/* ------------------------------------------------------------------ */
+/*  Bouton FR / EN                                                     */
+/* ------------------------------------------------------------------ */
+let onLangChange = applyStatic;
+
+function setupLangToggle() {
+  const btn = $('#lang-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    setLang(getLang() === 'fr' ? 'en' : 'fr');
+    onLangChange();
+  });
 }
 
 /** Retire l'écran de chargement, même si une étape a échoué */

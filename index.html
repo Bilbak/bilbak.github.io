@@ -26,26 +26,31 @@
 
   <div id="loader" role="status" aria-live="polite">
     <div class="loader-orbit"><span></span></div>
-    <p id="loader-text">Initialisation…</p>
+    <p id="loader-text" data-i18n="loader.init">Initialisation…</p>
   </div>
 
   <div id="progress" aria-hidden="true"></div>
   <div id="planet-tip" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="brand" href="#hero" aria-label="Retour en haut">
+    <a class="brand" href="#hero" aria-label="Retour en haut" data-i18n-aria="nav.top">
       <span id="brand-initials">BB</span>
     </a>
-    <nav aria-label="Navigation principale">
+    <nav aria-label="Navigation principale" data-i18n-aria="nav.aria">
       <ul class="nav-links">
-        <li><a href="#about">À propos</a></li>
-        <li><a href="#skills">Compétences</a></li>
-        <li><a href="#journey">Parcours</a></li>
-        <li><a href="#projects">Projets</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Compétences</a></li>
+        <li><a href="#journey" data-i18n="nav.journey">Parcours</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projets</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-small" data-github-link href="https://github.com/Bilbak" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <div class="nav-actions">
+      <button type="button" id="lang-toggle" class="btn btn-small lang-toggle" data-i18n-aria="lang.switch" aria-label="Switch to English">
+        <span data-lang-opt="fr">FR</span><span data-lang-opt="en">EN</span>
+      </button>
+      <a class="btn btn-small" data-github-link href="https://github.com/Bilbak" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
   </header>
 
   <main>
@@ -55,46 +60,46 @@
       <p class="hero-role" aria-live="polite"><span id="hero-role">DevSecOps</span><span class="caret" aria-hidden="true"></span></p>
       <p id="hero-tagline" class="hero-tagline"></p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">Explorer mes projets</a>
-        <a class="btn" data-cv-link href="cv/CV_Bilal_Bakrim_EN.pdf" download>Télécharger mon CV</a>
-        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+        <a class="btn btn-primary" href="#projects" data-i18n="hero.explore">Explorer mes projets</a>
+        <a class="btn" data-cv-link href="cv/CV_Bilal_Bakrim_EN.pdf" download data-i18n="hero.cv">Télécharger mon CV</a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="hero.contact">Me contacter</a>
       </div>
       <div id="hero-stats" class="hero-stats"></div>
-      <a class="scroll-hint" href="#about" aria-label="Défiler vers la suite">
-        <span>Scroll pour décoller</span><i aria-hidden="true"></i>
+      <a class="scroll-hint" href="#about" aria-label="Défiler vers la suite" data-i18n-aria="hero.scrollAria">
+        <span data-i18n="hero.scroll">Scroll pour décoller</span><i aria-hidden="true"></i>
       </a>
     </section>
 
     <section id="about" class="section about" data-stop="about">
       <div class="about-card glass reveal">
-        <p class="section-label">01 · À propos</p>
-        <h2>Construire vite, <span class="grad">livrer sûr.</span></h2>
+        <p class="section-label" data-i18n="about.label">01 · À propos</p>
+        <h2><span data-i18n="about.title1">Construire vite,</span> <span class="grad" data-i18n="about.title2">livrer sûr.</span></h2>
         <div id="about-text" class="about-text"></div>
-        <ul id="about-languages" class="chips about-languages" aria-label="Langues parlées"></ul>
+        <ul id="about-languages" class="chips about-languages" aria-label="Langues parlées" data-i18n-aria="about.langsAria"></ul>
         <p class="about-education"><span class="prompt">&gt;</span> <span id="about-education"></span></p>
       </div>
     </section>
 
     <section id="skills" class="section skills" data-stop="skills">
       <div class="section-head reveal">
-        <p class="section-label">02 · Compétences</p>
-        <h2>La boîte à outils</h2>
+        <p class="section-label" data-i18n="skills.label">02 · Compétences</p>
+        <h2 data-i18n="skills.title">La boîte à outils</h2>
       </div>
       <div id="skills-grid" class="skills-grid"></div>
     </section>
 
     <section id="journey" class="section journey" data-stop="journey">
       <div class="section-head reveal">
-        <p class="section-label">03 · Parcours</p>
-        <h2>Expérience &amp; formation</h2>
+        <p class="section-label" data-i18n="journey.label">03 · Parcours</p>
+        <h2 data-i18n="journey.title">Expérience &amp; formation</h2>
       </div>
       <div class="journey-grid">
         <div>
-          <h3 class="journey-col-title">Expérience</h3>
+          <h3 class="journey-col-title" data-i18n="journey.experience">Expérience</h3>
           <ol id="journey-experience" class="timeline"></ol>
         </div>
         <div>
-          <h3 class="journey-col-title">Formation</h3>
+          <h3 class="journey-col-title" data-i18n="journey.education">Formation</h3>
           <ol id="journey-education" class="edu-list"></ol>
         </div>
       </div>
@@ -102,18 +107,18 @@
 
     <section id="projects" class="projects">
       <div class="section-head projects-head reveal">
-        <p class="section-label">04 · Projets</p>
-        <h2>Chaque projet est une planète</h2>
-        <p class="muted">Chargés en direct depuis GitHub. Survole une planète et clique pour ouvrir son code.</p>
+        <p class="section-label" data-i18n="projects.label">04 · Projets</p>
+        <h2 data-i18n="projects.title">Chaque projet est une planète</h2>
+        <p class="muted" data-i18n="projects.intro">Chargés en direct depuis GitHub. Survole une planète et clique pour ouvrir son code.</p>
       </div>
       <div id="projects-list"></div>
     </section>
 
     <section id="contact" class="section contact" data-stop="contact">
       <div class="contact-card glass reveal">
-        <p class="section-label">05 · Contact</p>
-        <h2>Fin du voyage.<br><span class="grad">On construit la suite ensemble ?</span></h2>
-        <p class="muted">Je recherche un poste d'ingénieur IT / DevSecOps à Genève à partir de septembre 2027. Appelle-moi ou télécharge mon CV.</p>
+        <p class="section-label" data-i18n="contact.label">05 · Contact</p>
+        <h2><span data-i18n="contact.title1">Fin du voyage.</span><br><span class="grad" data-i18n="contact.title2">On construit la suite ensemble ?</span></h2>
+        <p class="muted" data-i18n="contact.text">Je recherche un poste d'ingénieur IT / DevSecOps à Genève à partir de septembre 2027. Appelle-moi ou télécharge mon CV.</p>
         <div id="contact-links" class="contact-links"></div>
       </div>
     </section>
@@ -123,7 +128,8 @@
 
   <noscript>
     <p class="noscript">Ce portfolio utilise JavaScript pour afficher l'univers 3D et charger les projets depuis GitHub.
-      Vous pouvez consulter mes projets directement sur <a href="https://github.com/Bilbak">github.com/Bilbak</a>.</p>
+      Vous pouvez consulter mes projets directement sur <a href="https://github.com/Bilbak">github.com/Bilbak</a>.<br>
+      This portfolio needs JavaScript. You can browse my projects at <a href="https://github.com/Bilbak">github.com/Bilbak</a>.</p>
   </noscript>
 </body>
 </html>

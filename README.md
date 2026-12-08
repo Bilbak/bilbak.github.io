@@ -40,6 +40,8 @@ Survoler une planète la met en surbrillance, et un clic ouvre son code sur GitH
 
 Tout le contenu se trouve dans [`js/config.js`](js/config.js) : nom, titre, phrases d'accroche, compétences, liens de contact (LinkedIn, email, CV) et présentation des projets.
 
+Le site est **bilingue français / anglais** (bouton FR/EN dans la barre de navigation, lien direct avec `?lang=en`). Dans `config.js`, un texte peut être une chaîne simple ou un objet `{ fr: '…', en: '…' }` ; les textes de l'interface sont dans [`js/i18n.js`](js/i18n.js).
+
 ## Lancer en local
 
 ```bash

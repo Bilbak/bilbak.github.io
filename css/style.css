@@ -238,6 +238,32 @@ html.no-webgl {
   background: rgba(255, 255, 255, 0.07);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Bouton de langue : la langue active est mise en avant */
+.lang-toggle {
+  gap: 0.15rem;
+  font-family: var(--mono, monospace);
+  letter-spacing: 0.04em;
+}
+
+.lang-toggle span {
+  padding: 0.05rem 0.3rem;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.25s, background 0.25s;
+}
+
+html[lang='fr'] .lang-toggle [data-lang-opt='fr'],
+html[lang='en'] .lang-toggle [data-lang-opt='en'] {
+  color: #041014;
+  background: var(--cyan);
+}
+
 /* ---------- Boutons ---------- */
 .btn {
   display: inline-flex;
