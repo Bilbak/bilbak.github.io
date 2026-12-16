@@ -10,7 +10,7 @@
  */
 export const CONFIG = {
   githubUser: 'Bilbak',
-  name: 'Bilal Bakrim',
+  name: 'Isaac Bakrim',
   title: 'DevSecOps Engineer',
 
   // Phrases qui défilent sous le titre (effet machine à écrire)
@@ -54,7 +54,7 @@ export const CONFIG = {
     phone: '+33 7 66 46 56 97',
     linkedin: '',
     email: '',
-    cv: 'cv/CV_Bilal_Bakrim_EN.pdf',
+    cv: 'cv/CV_Isaac_Bakrim_EN.pdf',
   },
 
   skills: [

@@ -1,4 +1,4 @@
-# Portfolio · Bilal Bakrim · DevSecOps
+# Portfolio · Isaac Bakrim · DevSecOps
 
 > Un voyage en 3D à travers mes projets : chaque repo GitHub devient une planète.
 

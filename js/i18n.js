@@ -7,7 +7,7 @@ export const LANGS = ['fr', 'en'];
 const UI = {
   fr: {
     'meta.description':
-      'Portfolio de Bilal Bakrim, DevSecOps Engineer (infrastructure IT, cybersécurité, data) : parcours, compétences, projets et CV. Un voyage en 3D à travers mes projets.',
+      'Portfolio de Isaac Bakrim, DevSecOps Engineer (infrastructure IT, cybersécurité, data) : parcours, compétences, projets et CV. Un voyage en 3D à travers mes projets.',
     'loader.init': 'Initialisation…',
     'loader.github': 'Connexion à GitHub…',
     'loader.universe': 'Génération de l’univers…',
@@ -61,7 +61,7 @@ const UI = {
   },
   en: {
     'meta.description':
-      "Bilal Bakrim's portfolio, DevSecOps Engineer (IT infrastructure, cybersecurity, data): experience, skills, projects and résumé. A 3D journey through my projects.",
+      "Isaac Bakrim's portfolio, DevSecOps Engineer (IT infrastructure, cybersecurity, data): experience, skills, projects and résumé. A 3D journey through my projects.",
     'loader.init': 'Initialising…',
     'loader.github': 'Connecting to GitHub…',
     'loader.universe': 'Generating the universe…',
